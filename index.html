@@ -28,10 +28,10 @@ a{color:inherit;text-decoration:none}
 <div class="wrap">
 <style>
 .hero{display:flex;gap:24px;align-items:flex-start;padding:38px 0 26px;position:relative}
-.photo{width:196px;height:196px;flex:none;border:1px solid var(--line);padding:4px;background:var(--card)}
+.photo{width:196px;height:196px;flex:none;border:1px solid var(--line);padding:0;background:var(--card)}
 .photo{position:relative;overflow:hidden}
 .photo{cursor:pointer}
-.pvw{position:absolute;inset:4px;background:var(--card);opacity:0;transition:opacity .3s;pointer-events:none;isolation:isolate;overflow:hidden}
+.pvw{position:absolute;inset:0;background:var(--card);opacity:0;transition:opacity .3s;pointer-events:none;isolation:isolate;overflow:hidden}
 .photo.on .pvw{opacity:1}
 .photo .pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;filter:none}
 [data-theme="dark"] .photo .pv.dark{display:block;mix-blend-mode:lighten}
