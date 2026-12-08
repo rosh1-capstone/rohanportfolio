@@ -148,6 +148,11 @@ a{color:inherit;text-decoration:none}
 .proj h3{font-size:14px;font-weight:700}
 .proj p{margin-top:8px;font-size:12px;line-height:1.7;color:var(--mute)}
 .pimg{font-weight:700;font-size:13px!important}
+.pimg.has{width:300px;aspect-ratio:16/9;border:1px solid var(--line);background:none;display:block;overflow:hidden}
+.pimg.has a{display:block;width:100%;height:100%}
+.pimg.has img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;transition:transform .35s}
+.pimg.has:hover img{transform:scale(1.04)}
+@media(max-width:640px){.pimg.has{width:100%}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .chip{font-size:10px;padding:3px 9px;border:1px solid var(--line);background:var(--card)}
 .plinks{display:flex;gap:10px;margin-top:14px;align-items:center;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
@@ -238,10 +243,10 @@ var STACK = {
   "Tools":    [["Git","Git"],["GitHub","GH"],["VSCode","VS"],["Figma","Fg"],["Canva","Cv"]]
 };
 var PROJECTS = [
-  {name:"Web-Based Franchise Management System with Comprehensive Analytics", role:"Full Stack Web Developer", year:"2026", url:"https://web-pos-fms2.vercel.app", tag:"WEBPOSFMS"},
-  {name:"ECOM AI MASTERY: Membership Portal & Lead Generation System with Admin CMS", role:"Full Stack Web Developer", year:"2026", url:"https://ecomaimastery.online", tag:"ECOM AI"},
-  {name:"WellThrive Lab Shopify Store with Email, Affiliate & Ads Automation", role:"Shopify Developer & Marketing Automation Specialist", year:"2026", url:"https://wellthrivelab.com", tag:"WELLTHRIVE"},
-  {name:"Pyramid Restaurant Bar & Grill Website with GoHighLevel CRM Automation", role:"Front-End Developer & Automation Specialist", year:"2026", url:"https://pyramidrestaurantbargrill.com", tag:"PYRAMID"}
+  {name:"Web-Based Franchise Management System with Comprehensive Analytics", role:"Full Stack Web Developer", year:"2026", url:"https://web-pos-fms2.vercel.app", tag:"WEBPOSFMS", img:"project-1.jpg"},
+  {name:"ECOM AI MASTERY: Membership Portal & Lead Generation System with Admin CMS", role:"Full Stack Web Developer", year:"2026", url:"https://ecomaimastery.online", tag:"ECOM AI", img:"project-2.jpg"},
+  {name:"WellThrive Lab Shopify Store with Email, Affiliate & Ads Automation", role:"Shopify Developer & Marketing Automation Specialist", year:"2026", url:"https://wellthrivelab.com", tag:"WELLTHRIVE", img:"project-3.jpg"},
+  {name:"Pyramid Restaurant Bar & Grill Website with GoHighLevel CRM Automation", role:"Front-End Developer & Automation Specialist", year:"2026", url:"https://pyramidrestaurantbargrill.com", tag:"PYRAMID", img:"project-4.jpg"}
 ];
 var CERTS = [
   {name:"Cisco Networking Academy: CCNA 1, Introduction to Networks", by:"Cisco · 2026"},
@@ -296,7 +301,7 @@ var CONTRIBS = {};
   PROJECTS.forEach(function(p){
     var d=document.createElement('article');d.className='proj';
     d.innerHTML='<div class="pimg"></div><div><h3></h3><p></p><div class="chips"></div><div class="plinks"><a class="btn ghost" target="_blank" rel="noopener">View Project</a></div></div>';
-    d.querySelector('.pimg').textContent=p.tag;
+    var pi=d.querySelector('.pimg');pi.classList.add('has');var ln=document.createElement('a');ln.href=p.url;ln.target='_blank';ln.rel='noopener';var im=document.createElement('img');im.src=p.img;im.alt=p.name+' screenshot';im.loading='lazy';ln.appendChild(im);pi.appendChild(ln);
     d.querySelector('h3').textContent=p.name;d.querySelector('p').textContent=p.role+' · '+p.year;
     d.querySelector('a').href=p.url;
     var u=document.createElement('span');u.className='chip';u.textContent=p.url.replace('https://','');d.querySelector('.chips').appendChild(u);
