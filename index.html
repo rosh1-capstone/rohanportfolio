@@ -183,14 +183,14 @@ a{color:inherit;text-decoration:none}
 .bt b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .bt p{margin-top:8px;font-size:11.5px;line-height:1.7;color:var(--mute)}
 .bt span{display:block;margin-top:12px;font-size:9.5px;letter-spacing:.2em;color:var(--mute)}
-.now{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
-.now div{border:1px solid var(--line);padding:12px 14px;background:var(--card2)}
-.now small{display:block;font-size:9px;letter-spacing:.25em;color:var(--mute);text-transform:uppercase}
-.now em{display:block;margin-top:6px;font-style:normal;font-size:12px;font-weight:700}
+.nowgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.nowgrid div{border:1px solid var(--line);padding:12px 14px;background:var(--card2)}
+.nowgrid small{display:block;font-size:9px;letter-spacing:.25em;color:var(--mute);text-transform:uppercase}
+.nowgrid em{display:block;margin-top:6px;font-style:normal;font-size:12px;font-weight:700}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ecf6e;margin-right:7px;animation:pl 1.8s infinite}
 @keyframes pl{50%{opacity:.35}}
-@media(max-width:900px){.build,.now{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.build,.now{grid-template-columns:1fr}}
+@media(max-width:900px){.build,.nowgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.build,.nowgrid{grid-template-columns:1fr}}
 </style>
 <div class="divider">WHAT I DO</div>
 <section class="card">
@@ -204,7 +204,7 @@ a{color:inherit;text-decoration:none}
 </section>
 <section class="card">
   <h2>Currently</h2>
-  <div class="now">
+  <div class="nowgrid">
     <div><small>Status</small><em><i class="dot"></i>Seeking internship</em></div>
     <div><small>Based in</small><em>Tarlac City, PH</em></div>
     <div><small>Open to</small><em>Remote &amp; on-site roles</em></div>
